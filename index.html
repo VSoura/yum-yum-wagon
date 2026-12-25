@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Striped awning from the real truck canopy -->
@@ -49,16 +49,22 @@
 
         <ul id="site-menu" class="site-menu">
           <li><a href="#favorites">Popular</a></li>
+          <li><a href="#deals99">@99 Deals</a></li>
+          <li><a href="#visit">Find Truck</a></li>
           <li><a href="#menu">Menu</a></li>
-          <li><a href="#deals99">@99 List</a></li>
-          <li><a href="#visit">Location</a></li>
+          <li><a href="#catering">Catering</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <span class="hours-note" id="live-status" aria-live="polite">Tue–Sun, 5:30 PM</span>
-        <button class="tray-button" type="button" id="open-tray-btn" aria-haspopup="dialog" aria-controls="tray-dialog">
-          <span>Order list</span>
+        <button class="tray-button" type="button" id="open-tray-btn" aria-haspopup="dialog" aria-controls="tray-dialog" aria-label="Open order list">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="tray-label">Order list</span>
           <span class="tray-badge" id="tray-count">0</span>
         </button>
       </div>
@@ -106,15 +112,18 @@
       </figure>
     </section>
 
-    <!-- Popular Four -->
+    <!-- Popular Four (Horizontal Slider on Mobile, 4-Col Grid on Desktop) -->
     <section id="favorites" class="section border-top" aria-labelledby="favorites-heading">
       <div class="container">
         <div class="section-head">
-          <h2 id="favorites-heading">Popular off the window</h2>
-          <a href="#menu" class="plain-link">Full 64-item menu →</a>
+          <div>
+            <h2 id="favorites-heading">Popular off the window</h2>
+            <p class="section-sub mobile-hint">Swipe for more signature bites →</p>
+          </div>
+          <a href="#menu" class="plain-link">Browse menu →</a>
         </div>
 
-        <div class="photo-grid">
+        <div class="photo-grid" role="region" aria-label="Popular signature dishes">
           <article class="photo-card">
             <img src="assets/kulhad-pizza.jpg" alt="Kulhad pizza served hot in a terracotta clay cup topped with melted cheese, corn, paneer, and peppers" loading="lazy" width="900" height="675" />
             <div class="photo-card-body">
@@ -125,7 +134,7 @@
               <p>Clay-cup baked with corn, spiced paneer or chicken, and pulled mozzarella.</p>
               <div class="photo-card-actions">
                 <button type="button" class="link-btn" data-jump-cat="kulhad">See all 4</button>
-                <button type="button" class="btn-add-sm" data-quick-add="kp-special">Add Special · ₹159</button>
+                <button type="button" class="btn-add-sm" data-quick-add="kp-special">Add · ₹159</button>
               </div>
             </div>
           </article>
@@ -140,7 +149,7 @@
               <p>Crisp waffles topped with dark chocolate, honey butter, Kit Kat, or loaded Nutella.</p>
               <div class="photo-card-actions">
                 <button type="button" class="link-btn" data-jump-cat="waffle">See all 9</button>
-                <button type="button" class="btn-add-sm" data-quick-add="wf-nutty">Add Nutella · ₹149</button>
+                <button type="button" class="btn-add-sm" data-quick-add="wf-nutty">Add · ₹149</button>
               </div>
             </div>
           </article>
@@ -155,7 +164,7 @@
               <p>Crunchy shells stuffed with fiery paneer or chicken, crisp slaw, and salsa.</p>
               <div class="photo-card-actions">
                 <button type="button" class="link-btn" data-jump-cat="tacos">See all 5</button>
-                <button type="button" class="btn-add-sm" data-quick-add="tc-veg">Add Veg · ₹99</button>
+                <button type="button" class="btn-add-sm" data-quick-add="tc-veg">Add · ₹99</button>
               </div>
             </div>
           </article>
@@ -170,7 +179,7 @@
               <p>Steamed, crispy fried, chili-tossed, or cheesy wontons plus steaming Thukpa.</p>
               <div class="photo-card-actions">
                 <button type="button" class="link-btn" data-jump-cat="tibetan">See all 5</button>
-                <button type="button" class="btn-add-sm" data-quick-add="tb-cheesy">Add Cheesy · ₹119</button>
+                <button type="button" class="btn-add-sm" data-quick-add="tb-cheesy">Add · ₹119</button>
               </div>
             </div>
           </article>
@@ -178,30 +187,90 @@
       </div>
     </section>
 
-    <!-- @99 Quick List -->
+    <!-- @99 Horizontal Scroll Strip -->
     <section id="deals99" class="band-tinted border-top" aria-labelledby="deals-heading">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 id="deals-heading">Everything at <span class="accent-price">₹99</span></h2>
-            <p class="section-sub">Tap any dish to add it to your pickup list.</p>
+            <p class="section-sub">Swipe through 13 pocket-friendly bites and tap to add.</p>
+          </div>
+          <div class="strip-controls" aria-hidden="true">
+            <button type="button" class="strip-arrow" id="deals-prev" aria-label="Scroll ₹99 deals left">←</button>
+            <button type="button" class="strip-arrow" id="deals-next" aria-label="Scroll ₹99 deals right">→</button>
           </div>
         </div>
-        <div class="deals-list" id="steals-grid">
+        <div class="deals-strip" id="steals-grid" role="region" aria-label="₹99 menu deals">
           <!-- Populated from MENU_ITEMS -->
         </div>
       </div>
     </section>
 
-    <!-- Full Interactive Menu -->
+    <!-- Visit the Truck Banner (Promoted right above the Menu!) -->
+    <section id="visit" class="visit-banner border-top" aria-labelledby="visit-heading">
+      <div class="container">
+        <div class="visit-card">
+          <div class="visit-media">
+            <img src="assets/wagon-street.jpg" alt="Yum Yum Wagon Food Truck parked at Street Number 106, New Town at night with its striped awning and illuminated menu board" width="1280" height="1118" />
+            <span class="visit-photo-tag">@yum_yum_wagon__</span>
+          </div>
+
+          <div class="visit-copy">
+            <div class="visit-top-row">
+              <p class="visit-kicker">Visit the Truck</p>
+              <span class="visit-status-pill" id="visit-status-pill">Tue–Sun · 5:30 PM – 12 AM</span>
+            </div>
+            <h2 id="visit-heading">Spot the striped awning in New Town.</h2>
+            <p id="truck-address" class="visit-addr">
+              Street Number 106, Sub-Central Business District (Action Area 1), New Town, West Bengal 700163 — near Axis Mall &amp; Clock Tower.
+            </p>
+
+            <dl class="visit-quick-facts">
+              <div>
+                <dt>Evening Hours (IST)</dt>
+                <dd>Tue–Sun · 5:30 PM – 12:00 AM</dd>
+              </div>
+              <div>
+                <dt>Closed</dt>
+                <dd>Mondays</dd>
+              </div>
+              <div>
+                <dt>Counter Pay</dt>
+                <dd>PhonePe / UPI &amp; Cash</dd>
+              </div>
+            </dl>
+
+            <div class="visit-actions">
+              <a href="https://maps.app.goo.gl/HUsD9aH316iSLDKF7" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open Google Maps</a>
+              <button type="button" class="btn btn-outline" id="copy-address-btn">Copy address</button>
+            </div>
+
+            <details class="hours-details">
+              <summary>See weekly hours</summary>
+              <ul class="hours-table" id="hours-list">
+                <li data-day="1"><span>Monday</span><span>Closed</span></li>
+                <li data-day="2"><span>Tuesday</span><span>5:30 PM – 12:00 AM</span></li>
+                <li data-day="3"><span>Wednesday</span><span>5:30 PM – 12:00 AM</span></li>
+                <li data-day="4"><span>Thursday</span><span>5:30 PM – 12:00 AM</span></li>
+                <li data-day="5"><span>Friday</span><span>5:30 PM – 12:00 AM</span></li>
+                <li data-day="6"><span>Saturday</span><span>5:30 PM – 12:00 AM</span></li>
+                <li data-day="0"><span>Sunday</span><span>5:30 PM – 12:00 AM</span></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focused Interactive Menu (Defaults to Bestsellers — only 8 items visible!) -->
     <section id="menu" class="section border-top" aria-labelledby="menu-heading">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 id="menu-heading">Menu</h2>
-            <p class="section-sub">Prices from our New Town truck board (INR ₹).</p>
+            <p class="section-sub" id="menu-subtitle">Pick a category below, or search across all 64 dishes.</p>
           </div>
-          <span class="result-count" id="menu-result-count">64 items</span>
+          <span class="result-count" id="menu-result-count">8 items</span>
         </div>
 
         <div class="menu-toolbar">
@@ -210,7 +279,7 @@
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <input type="search" id="menu-search" placeholder="Search dishes (waffle, paneer, peri peri, fish…)" aria-label="Search menu items" />
+            <input type="search" id="menu-search" placeholder="Search all 64 dishes (waffle, paneer, peri peri, fish…)" aria-label="Search menu items" />
           </div>
 
           <div class="diet-switch" role="group" aria-label="Filter by diet">
@@ -225,7 +294,7 @@
         </div>
 
         <div class="category-bar" id="cat-tabs" role="tablist" aria-label="Menu categories">
-          <!-- Populated by JS -->
+          <!-- Populated by JS (Bestsellers first, no "All" dump) -->
         </div>
 
         <div class="menu-sections" id="menu-list" aria-live="polite">
@@ -238,47 +307,22 @@
       </div>
     </section>
 
-    <!-- Location & Real Truck Photo -->
-    <section id="visit" class="section band-tinted border-top" aria-labelledby="visit-heading">
-      <div class="container visit-layout">
-        <div class="visit-details">
-          <h2 id="visit-heading">Find the truck</h2>
-          <p class="visit-intro">
-            Look for the black-and-cream striped awning and warm lights in Sub-Central Business District, near Axis Mall and Clock Tower.
-          </p>
-
-          <div class="info-block">
-            <h3>Address</h3>
-            <p id="truck-address">Street Number 106, Sub-Central Business District (Action Area 1), Action Area I, New Town, West Bengal 700163</p>
-            <div class="info-actions">
-              <a href="https://maps.app.goo.gl/HUsD9aH316iSLDKF7" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open Google Maps</a>
-              <button type="button" class="btn btn-outline" id="copy-address-btn">Copy address</button>
-            </div>
+    <!-- Distinct High-Contrast Bulk & Event Catering Card -->
+    <section id="catering" class="catering-section" aria-labelledby="catering-callout-heading">
+      <div class="container">
+        <div class="catering-card">
+          <div class="catering-copy">
+            <p class="catering-kicker">Bulk orders &amp; pop-ups</p>
+            <h2 id="catering-callout-heading">Hosting a party or corporate event in New Town?</h2>
+            <p>Book the Yum Yum Wagon for office evenings, college fests, birthdays, and society gatherings—fresh waffles, kulhad pizzas, wontons &amp; tacos for 15 to 500+ guests.</p>
           </div>
-
-          <div class="info-block">
-            <h3>Hours (IST)</h3>
-            <ul class="hours-table" id="hours-list">
-              <li data-day="1"><span>Monday</span><span>Closed</span></li>
-              <li data-day="2"><span>Tuesday</span><span>5:30 PM – 12:00 AM</span></li>
-              <li data-day="3"><span>Wednesday</span><span>5:30 PM – 12:00 AM</span></li>
-              <li data-day="4"><span>Thursday</span><span>5:30 PM – 12:00 AM</span></li>
-              <li data-day="5"><span>Friday</span><span>5:30 PM – 12:00 AM</span></li>
-              <li data-day="6"><span>Saturday</span><span>5:30 PM – 12:00 AM</span></li>
-              <li data-day="0"><span>Sunday</span><span>5:30 PM – 12:00 AM</span></li>
-            </ul>
-          </div>
-
-          <div class="visit-footer-row">
-            <button type="button" class="btn btn-outline" id="open-catering-btn">Bulk &amp; event inquiry</button>
-            <span class="handle-text">Instagram: <strong>@yum_yum_wagon__</strong></span>
+          <div class="catering-actions">
+            <button type="button" class="btn btn-light" id="open-catering-btn">Request catering quote</button>
+            <a href="https://wa.me/?text=Hi%20Yum%20Yum%20Wagon!%20I%27d%20like%20to%20enquire%20about%20bulk%20orders%20%2F%20event%20catering%20in%20New%20Town." target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline">
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
-
-        <figure class="truck-photo">
-          <img src="assets/wagon-street.jpg" alt="Yum Yum Wagon Food Truck parked at Street Number 106, New Town at night with its striped awning and illuminated menu board" width="1280" height="1118" />
-          <figcaption>Yum Yum Wagon parked on Street No. 106, Action Area 1.</figcaption>
-        </figure>
       </div>
     </section>
   </main>
@@ -291,7 +335,8 @@
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#favorites">Popular</a>
-        <a href="#deals99">@99 List</a>
+        <a href="#deals99">@99 Deals</a>
+        <a href="#visit">Location</a>
         <a href="#menu">Menu</a>
         <a href="https://maps.app.goo.gl/HUsD9aH316iSLDKF7" target="_blank" rel="noopener noreferrer">Maps</a>
       </nav>
@@ -299,13 +344,18 @@
     </div>
   </footer>
 
-  <!-- Bottom Order Bar (visible when list has items) -->
+  <!-- Sticky Bottom Order Bar (appears ONLY when items > 0) -->
   <div class="sticky-order-bar" id="floating-tray-bar" hidden>
-    <div>
-      <span class="bar-count" id="floating-count">0 items</span>
-      <strong class="bar-total" id="floating-total">₹0</strong>
-    </div>
-    <button type="button" class="btn btn-dark btn-sm" id="floating-open-btn">View order list</button>
+    <button type="button" class="bar-summary-btn" id="floating-open-btn" aria-haspopup="dialog" aria-controls="tray-dialog">
+      <strong id="floating-summary">0 items • ₹0</strong>
+      <span>View &amp; edit order list</span>
+    </button>
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" id="floating-wa-btn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.52-5.23c0-5.46 4.44-9.9 9.9-9.9a9.84 9.84 0 0 1 7 2.9 9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.88 9.88Zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+      <span>Send on WhatsApp</span>
+    </a>
   </div>
 
   <!-- Order List Dialog -->
@@ -313,7 +363,7 @@
     <div class="modal-head">
       <div>
         <h2 id="tray-title">Order list</h2>
-        <p>Handy pickup list to show or read at the window.</p>
+        <p>Handy pickup list to send on WhatsApp or show at the window.</p>
       </div>
       <button type="button" class="close-btn" data-close-dialog="tray-dialog" aria-label="Close">✕</button>
     </div>
@@ -332,7 +382,8 @@
       <p class="pay-note">Pay with PhonePe / UPI or cash at Street No. 106.</p>
       <div class="foot-actions">
         <button type="button" class="btn btn-outline" id="clear-tray-btn">Clear</button>
-        <button type="button" class="btn btn-dark" id="copy-order-btn">Copy order list</button>
+        <button type="button" class="btn btn-outline" id="copy-order-btn">Copy</button>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="modal-wa-btn">WhatsApp</a>
       </div>
     </div>
   </dialog>
@@ -376,6 +427,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

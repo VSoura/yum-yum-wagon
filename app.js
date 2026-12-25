@@ -1,7 +1,7 @@
-/* Yum Yum Wagon Food Truck — Menu Data & Counter Order List */
+/* Yum Yum Wagon Food Truck — Menu Data, Bestsellers Default & WhatsApp Order Bar */
 
 const CATEGORIES = [
-  { id: 'all', label: 'All' },
+  { id: 'bestsellers', label: 'Bestsellers' },
   { id: 'tibetan', label: 'Tibetan' },
   { id: 'waffle', label: 'Waffles' },
   { id: 'pizza', label: 'Pizza' },
@@ -16,6 +16,7 @@ const CATEGORIES = [
 ];
 
 const CATEGORY_NOTES = {
+  bestsellers: 'Most ordered at Street No. 106',
   tibetan: 'Steamed, crisp fried & cheesy bowls',
   waffle: 'Baked golden to order',
   pizza: 'Small (4 pcs) or Large (8 pcs) · Cheese Burst +₹49 / +₹89',
@@ -28,6 +29,17 @@ const CATEGORY_NOTES = {
   fried: 'Chicken bites & fish fingers',
   drinks: 'Chilled mocktails',
 };
+
+const BESTSELLER_IDS = new Set([
+  'kp-special',
+  'wf-nutty',
+  'tc-veg',
+  'tb-cheesy',
+  'pz-marg',
+  'ps-cm',
+  'bg-zinger',
+  'fc-pop',
+]);
 
 const MENU_ITEMS = [
   // Tibetan
@@ -119,7 +131,7 @@ const MENU_ITEMS = [
 
 const STORAGE_KEY = 'yyw_tray_v1';
 const state = {
-  cat: 'all',
+  cat: 'bestsellers',
   diet: 'all',
   query: '',
   pizzaSizes: {},
@@ -161,6 +173,10 @@ function getItemById(id) {
   return MENU_ITEMS.find((m) => m.id === id);
 }
 
+function getCatLabel(catId) {
+  return CATEGORIES.find((c) => c.id === catId)?.label || catId;
+}
+
 function trayKey(id, variant) {
   return variant ? `${id}__${variant}` : id;
 }
@@ -177,6 +193,7 @@ function addToTray(item, variant = '') {
   }
   saveTray();
   updateTrayUI();
+  renderSteals();
   renderMenu();
   showToast(`Added ${item.name}`);
 }
@@ -187,6 +204,7 @@ function changeQty(key, delta) {
   if (state.tray[key].qty <= 0) delete state.tray[key];
   saveTray();
   updateTrayUI();
+  renderSteals();
   renderMenu();
 }
 
@@ -201,6 +219,22 @@ function getTrayTotals() {
   return { entries, count, total };
 }
 
+function buildOrderMessage() {
+  const { entries, total } = getTrayTotals();
+  const note = document.getElementById('order-note')?.value.trim() || '';
+  const lines = [
+    'Hi Yum Yum Wagon! Here is my order (St. No. 106, New Town):',
+    ...entries.map(([, e]) => `• ${e.qty}× ${e.name} — ${formatINR(e.price * e.qty)}`),
+    `Estimated Total: ${formatINR(total)}`,
+  ];
+  if (note) lines.push(`Note: ${note}`);
+  return lines.join('\n');
+}
+
+function buildWhatsAppUrl() {
+  return `https://wa.me/?text=${encodeURIComponent(buildOrderMessage())}`;
+}
+
 function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
@@ -212,6 +246,7 @@ function showToast(msg) {
 
 function updateOpenStatus() {
   const note = document.getElementById('live-status');
+  const visitPill = document.getElementById('visit-status-pill');
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kolkata',
@@ -230,32 +265,66 @@ function updateOpenStatus() {
     li.classList.toggle('is-today', Number(li.dataset.day) === day);
   });
 
-  if (!note) return;
-  if (day !== 1 && mins >= 17 * 60 + 30) {
-    note.textContent = 'Open now · Till 12 AM';
-    note.classList.add('is-open');
-  } else if (day === 1) {
-    note.textContent = 'Closed Mon · Opens Tue 5:30 PM';
-    note.classList.remove('is-open');
-  } else {
-    note.textContent = 'Opens today · 5:30 PM';
-    note.classList.remove('is-open');
+  const isOpen = day !== 1 && mins >= 17 * 60 + 30;
+  const text = isOpen
+    ? 'Open now · Till 12 AM'
+    : day === 1
+      ? 'Closed Mon · Opens Tue 5:30 PM'
+      : 'Opens today · 5:30 PM';
+
+  if (note) {
+    note.textContent = text;
+    note.classList.toggle('is-open', isOpen);
   }
+  if (visitPill) {
+    visitPill.textContent = text;
+    visitPill.classList.toggle('is-open', isOpen);
+  }
+}
+
+function makeStepper(key, qty, labelName) {
+  const stepper = document.createElement('div');
+  stepper.className = 'stepper';
+  const minus = document.createElement('button');
+  minus.type = 'button';
+  minus.textContent = '−';
+  minus.setAttribute('aria-label', `Decrease ${labelName}`);
+  minus.addEventListener('click', () => changeQty(key, -1));
+
+  const num = document.createElement('span');
+  num.textContent = String(qty);
+
+  const plus = document.createElement('button');
+  plus.type = 'button';
+  plus.textContent = '+';
+  plus.setAttribute('aria-label', `Increase ${labelName}`);
+  plus.addEventListener('click', () => changeQty(key, 1));
+
+  stepper.append(minus, num, plus);
+  return stepper;
 }
 
 function renderTabs() {
   const tabsEl = document.getElementById('cat-tabs');
   if (!tabsEl) return;
+  const isSearching = state.query.trim().length > 0;
   tabsEl.innerHTML = '';
+
   for (const cat of CATEGORIES) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.role = 'tab';
-    btn.className = `cat-tab${state.cat === cat.id ? ' active' : ''}`;
-    btn.setAttribute('aria-selected', state.cat === cat.id ? 'true' : 'false');
+    const isActive = !isSearching && state.cat === cat.id;
+    btn.className = `cat-tab${isActive ? ' active' : ''}${isSearching ? ' dimmed' : ''}`;
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     btn.textContent = cat.label;
     btn.addEventListener('click', () => {
       state.cat = cat.id;
+      if (state.query) {
+        state.query = '';
+        const input = document.getElementById('menu-search');
+        if (input) input.value = '';
+      }
       renderTabs();
       renderMenu();
     });
@@ -264,149 +333,192 @@ function renderTabs() {
 }
 
 function renderSteals() {
-  const grid = document.getElementById('steals-grid');
-  if (!grid) return;
-  grid.innerHTML = '';
+  const strip = document.getElementById('steals-grid');
+  if (!strip) return;
+  strip.innerHTML = '';
+
   for (const item of MENU_ITEMS.filter((m) => m.deal99)) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'deal-btn';
-    const catLabel = CATEGORIES.find((c) => c.id === item.cat)?.label || '';
-    btn.innerHTML = `
-      <span class="deal-info">
-        <span class="deal-name">
+    const variant = item.largePrice ? 'Small (4 pcs)' : '';
+    const key = trayKey(item.id, variant);
+    const qty = state.tray[key]?.qty || 0;
+
+    const card = document.createElement('article');
+    card.className = 'deal-card';
+
+    const top = document.createElement('div');
+    top.innerHTML = `
+      <div class="deal-top">
+        <span class="deal-cat-row">
           <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
-          <span>${item.name}</span>
+          <span>${getCatLabel(item.cat)}</span>
         </span>
-        <span class="deal-cat">${catLabel}</span>
-      </span>
-      <span class="deal-add">+ Add</span>
+      </div>
+      <h3 class="deal-name">${item.name}</h3>
     `;
-    btn.addEventListener('click', () => addToTray(item, item.largePrice ? 'Small (4 pcs)' : ''));
-    grid.appendChild(btn);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'deal-bottom';
+    const price = document.createElement('span');
+    price.className = 'deal-price';
+    price.textContent = formatINR(item.price);
+    bottom.appendChild(price);
+
+    if (qty > 0) {
+      bottom.appendChild(makeStepper(key, qty, item.name));
+    } else {
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'row-add';
+      add.textContent = '+ Add';
+      add.addEventListener('click', () => addToTray(item, variant));
+      bottom.appendChild(add);
+    }
+
+    card.append(top, bottom);
+    strip.appendChild(card);
   }
 }
 
 function renderMenu() {
   const listEl = document.getElementById('menu-list');
   const countEl = document.getElementById('menu-result-count');
+  const subEl = document.getElementById('menu-subtitle');
   if (!listEl) return;
 
   const q = state.query.trim().toLowerCase();
-  const filtered = MENU_ITEMS.filter((item) => {
-    if (state.cat !== 'all' && item.cat !== state.cat) return false;
-    if (state.diet !== 'all' && item.diet !== state.diet) return false;
-    if (q && !`${item.name} ${item.note || ''} ${item.cat}`.toLowerCase().includes(q)) return false;
-    return true;
-  });
+  const isSearching = q.length > 0;
+
+  let filtered;
+  if (isSearching) {
+    // Search ALWAYS runs across all 64 dishes across every category
+    filtered = MENU_ITEMS.filter((item) => {
+      if (state.diet !== 'all' && item.diet !== state.diet) return false;
+      const hay = `${item.name} ${item.note || ''} ${item.cat} ${getCatLabel(item.cat)}`.toLowerCase();
+      return hay.includes(q);
+    });
+    if (subEl) subEl.textContent = `Showing matches for “${state.query.trim()}” across all 64 dishes.`;
+  } else {
+    // Focused category tab view (defaults to Bestsellers — 8 items)
+    filtered = MENU_ITEMS.filter((item) => {
+      const inCat = state.cat === 'bestsellers' ? BESTSELLER_IDS.has(item.id) : item.cat === state.cat;
+      if (!inCat) return false;
+      if (state.diet !== 'all' && item.diet !== state.diet) return false;
+      return true;
+    });
+    if (subEl) subEl.textContent = 'Pick a category below, or search across all 64 dishes.';
+  }
 
   if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
   listEl.innerHTML = '';
 
   if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="empty-state">No dishes match “${escapeHtml(state.query)}”. Try another search or clear filters.</div>`;
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML = isSearching
+      ? `No dishes match “${escapeHtml(state.query)}”.`
+      : `No ${state.diet === 'veg' ? 'veg' : 'non-veg'} dishes in ${getCatLabel(state.cat)}.`;
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'btn btn-outline btn-sm';
+    resetBtn.textContent = isSearching ? 'Clear search' : 'Show all in category';
+    resetBtn.addEventListener('click', () => {
+      if (isSearching) {
+        state.query = '';
+        const input = document.getElementById('menu-search');
+        if (input) input.value = '';
+      } else {
+        state.diet = 'all';
+        document.querySelectorAll('.diet-btn').forEach((b) => b.classList.toggle('active', b.dataset.diet === 'all'));
+      }
+      renderTabs();
+      renderMenu();
+    });
+    empty.append(document.createElement('br'), resetBtn);
+    listEl.appendChild(empty);
     return;
   }
 
-  const groups = CATEGORIES.filter((c) => c.id !== 'all')
-    .map((cat) => ({ cat, items: filtered.filter((i) => i.cat === cat.id) }))
-    .filter((g) => g.items.length > 0);
+  const groupTitle = isSearching ? 'Search results' : getCatLabel(state.cat);
+  const groupNote = isSearching
+    ? `${filtered.length} matching ${filtered.length === 1 ? 'dish' : 'dishes'}`
+    : (CATEGORY_NOTES[state.cat] || '');
 
-  for (const { cat, items } of groups) {
-    const group = document.createElement('div');
-    group.innerHTML = `
-      <div class="menu-group-head">
-        <h3>${cat.label}</h3>
-        <span>${CATEGORY_NOTES[cat.id] || ''}</span>
-      </div>
+  const group = document.createElement('div');
+  group.innerHTML = `
+    <div class="menu-group-head">
+      <h3>${groupTitle}</h3>
+      <span>${groupNote}</span>
+    </div>
+  `;
+
+  const rows = document.createElement('div');
+  rows.className = 'menu-rows';
+
+  for (const item of filtered) {
+    const isPizza = Boolean(item.largePrice);
+    const sz = state.pizzaSizes[item.id] || 'S';
+    const variant = isPizza ? (sz === 'L' ? 'Large (8 pcs)' : 'Small (4 pcs)') : '';
+    const displayPrice = isPizza && sz === 'L' ? item.largePrice : item.price;
+    const key = trayKey(item.id, variant);
+    const qty = state.tray[key]?.qty || 0;
+    const showCatTag = isSearching || state.cat === 'bestsellers';
+
+    const row = document.createElement('div');
+    row.className = 'menu-row';
+
+    const main = document.createElement('div');
+    main.className = 'menu-row-main';
+    main.innerHTML = `
+      <p class="menu-row-title">
+        <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+        <span>${item.name}</span>
+        ${item.deal99 ? '<span class="tag-99">₹99</span>' : ''}
+        ${showCatTag ? `<span class="tag-cat">${getCatLabel(item.cat)}</span>` : ''}
+      </p>
+      ${item.note ? `<p class="menu-row-note">${item.note}</p>` : ''}
     `;
 
-    const rows = document.createElement('div');
-    rows.className = 'menu-rows';
-
-    for (const item of items) {
-      const isPizza = Boolean(item.largePrice);
-      const sz = state.pizzaSizes[item.id] || 'S';
-      const variant = isPizza ? (sz === 'L' ? 'Large (8 pcs)' : 'Small (4 pcs)') : '';
-      const displayPrice = isPizza && sz === 'L' ? item.largePrice : item.price;
-      const key = trayKey(item.id, variant);
-      const qty = state.tray[key]?.qty || 0;
-
-      const row = document.createElement('div');
-      row.className = 'menu-row';
-
-      const main = document.createElement('div');
-      main.className = 'menu-row-main';
-      main.innerHTML = `
-        <p class="menu-row-title">
-          <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
-          <span>${item.name}</span>
-          ${item.deal99 ? '<span class="tag-99">₹99</span>' : ''}
-        </p>
-        ${item.note ? `<p class="menu-row-note">${item.note}</p>` : ''}
-      `;
-
-      if (isPizza) {
-        const sizeWrap = document.createElement('div');
-        sizeWrap.className = 'size-toggle';
-        ['S', 'L'].forEach((opt) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = `size-btn${sz === opt ? ' active' : ''}`;
-          b.textContent = opt === 'S' ? `Small ₹${item.price}` : `Large ₹${item.largePrice}`;
-          b.addEventListener('click', () => {
-            state.pizzaSizes[item.id] = opt;
-            renderMenu();
-          });
-          sizeWrap.appendChild(b);
+    if (isPizza) {
+      const sizeWrap = document.createElement('div');
+      sizeWrap.className = 'size-toggle';
+      ['S', 'L'].forEach((opt) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `size-btn${sz === opt ? ' active' : ''}`;
+        b.textContent = opt === 'S' ? `Small ₹${item.price}` : `Large ₹${item.largePrice}`;
+        b.addEventListener('click', () => {
+          state.pizzaSizes[item.id] = opt;
+          renderMenu();
         });
-        main.appendChild(sizeWrap);
-      }
-
-      const end = document.createElement('div');
-      end.className = 'menu-row-end';
-
-      const price = document.createElement('span');
-      price.className = 'row-price';
-      price.textContent = formatINR(displayPrice);
-      end.appendChild(price);
-
-      if (qty > 0) {
-        const stepper = document.createElement('div');
-        stepper.className = 'stepper';
-        const minus = document.createElement('button');
-        minus.type = 'button';
-        minus.textContent = '−';
-        minus.setAttribute('aria-label', `Decrease ${item.name}`);
-        minus.addEventListener('click', () => changeQty(key, -1));
-
-        const num = document.createElement('span');
-        num.textContent = String(qty);
-
-        const plus = document.createElement('button');
-        plus.type = 'button';
-        plus.textContent = '+';
-        plus.setAttribute('aria-label', `Increase ${item.name}`);
-        plus.addEventListener('click', () => changeQty(key, 1));
-
-        stepper.append(minus, num, plus);
-        end.appendChild(stepper);
-      } else {
-        const add = document.createElement('button');
-        add.type = 'button';
-        add.className = 'row-add';
-        add.textContent = 'Add';
-        add.addEventListener('click', () => addToTray(item, variant));
-        end.appendChild(add);
-      }
-
-      row.append(main, end);
-      rows.appendChild(row);
+        sizeWrap.appendChild(b);
+      });
+      main.appendChild(sizeWrap);
     }
 
-    group.appendChild(rows);
-    listEl.appendChild(group);
+    const end = document.createElement('div');
+    end.className = 'menu-row-end';
+    const price = document.createElement('span');
+    price.className = 'row-price';
+    price.textContent = formatINR(displayPrice);
+    end.appendChild(price);
+
+    if (qty > 0) {
+      end.appendChild(makeStepper(key, qty, item.name));
+    } else {
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'row-add';
+      add.textContent = 'Add';
+      add.addEventListener('click', () => addToTray(item, variant));
+      end.appendChild(add);
+    }
+
+    row.append(main, end);
+    rows.appendChild(row);
   }
+
+  group.appendChild(rows);
+  listEl.appendChild(group);
 }
 
 function updateTrayUI() {
@@ -414,17 +526,24 @@ function updateTrayUI() {
   document.getElementById('tray-count').textContent = String(count);
 
   const bar = document.getElementById('floating-tray-bar');
-  bar.hidden = count === 0;
-  document.getElementById('floating-count').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
-  document.getElementById('floating-total').textContent = formatINR(total);
+  const hasItems = count > 0;
+  bar.hidden = !hasItems;
+  document.body.classList.toggle('has-tray-items', hasItems);
+  document.getElementById('floating-summary').textContent = `${count} ${count === 1 ? 'item' : 'items'} • ${formatINR(total)}`;
   document.getElementById('tray-subtotal').textContent = formatINR(total);
+
+  const waUrl = buildWhatsAppUrl();
+  const floatingWa = document.getElementById('floating-wa-btn');
+  const modalWa = document.getElementById('modal-wa-btn');
+  if (floatingWa) floatingWa.href = waUrl;
+  if (modalWa) modalWa.href = waUrl;
 
   const itemsWrap = document.getElementById('tray-items');
   const noteWrap = document.getElementById('tray-note-wrap');
   const footer = document.getElementById('tray-footer');
   itemsWrap.innerHTML = '';
 
-  if (entries.length === 0) {
+  if (!hasItems) {
     noteWrap.hidden = true;
     footer.hidden = true;
     itemsWrap.innerHTML = `<div class="tray-empty">No items added yet. Tap <strong>Add</strong> next to any dish on the menu.</div>`;
@@ -443,20 +562,7 @@ function updateTrayUI() {
         <span>${formatINR(entry.price)} × ${entry.qty} = ${formatINR(entry.price * entry.qty)}</span>
       </div>
     `;
-    const stepper = document.createElement('div');
-    stepper.className = 'stepper';
-    const minus = document.createElement('button');
-    minus.type = 'button';
-    minus.textContent = '−';
-    minus.addEventListener('click', () => changeQty(key, -1));
-    const num = document.createElement('span');
-    num.textContent = String(entry.qty);
-    const plus = document.createElement('button');
-    plus.type = 'button';
-    plus.textContent = '+';
-    plus.addEventListener('click', () => changeQty(key, 1));
-    stepper.append(minus, num, plus);
-    row.appendChild(stepper);
+    row.appendChild(makeStepper(key, entry.qty, entry.name));
     itemsWrap.appendChild(row);
   }
 }
@@ -492,6 +598,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ₹99 strip arrow controls on desktop
+  const dealsStrip = document.getElementById('steals-grid');
+  document.getElementById('deals-prev')?.addEventListener('click', () => {
+    dealsStrip?.scrollBy({ left: -260, behavior: 'smooth' });
+  });
+  document.getElementById('deals-next')?.addEventListener('click', () => {
+    dealsStrip?.scrollBy({ left: 260, behavior: 'smooth' });
+  });
+
   document.querySelectorAll('[data-quick-add]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = getItemById(btn.dataset.quickAdd);
@@ -512,7 +627,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('menu-search')?.addEventListener('input', (e) => {
     state.query = e.target.value;
+    renderTabs();
     renderMenu();
+  });
+
+  document.getElementById('order-note')?.addEventListener('input', () => {
+    const waUrl = buildWhatsAppUrl();
+    const floatingWa = document.getElementById('floating-wa-btn');
+    const modalWa = document.getElementById('modal-wa-btn');
+    if (floatingWa) floatingWa.href = waUrl;
+    if (modalWa) modalWa.href = waUrl;
   });
 
   document.querySelectorAll('.diet-btn').forEach((btn) => {
@@ -545,20 +669,13 @@ document.addEventListener('DOMContentLoaded', () => {
     state.tray = {};
     saveTray();
     updateTrayUI();
+    renderSteals();
     renderMenu();
     showToast('Order list cleared');
   });
 
   document.getElementById('copy-order-btn')?.addEventListener('click', () => {
-    const { entries, total } = getTrayTotals();
-    const note = document.getElementById('order-note').value.trim();
-    const lines = [
-      'Yum Yum Wagon Order (St. No. 106, New Town)',
-      ...entries.map(([, e]) => `${e.qty}× ${e.name} — ${formatINR(e.price * e.qty)}`),
-      `Estimated Total: ${formatINR(total)}`,
-    ];
-    if (note) lines.push(`Note: ${note}`);
-    copyText(lines.join('\n'), 'Order list copied');
+    copyText(buildOrderMessage(), 'Order list copied');
   });
 
   document.getElementById('catering-form')?.addEventListener('submit', (e) => {
@@ -568,10 +685,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const guests = document.getElementById('cat-guests').value.trim();
     const date = document.getElementById('cat-date').value.trim();
     const items = document.getElementById('cat-items').value.trim();
-    const summary = `Yum Yum Wagon Bulk Inquiry\nName: ${name}\nPhone: ${phone}\nPeople: ${guests}\nDate/Area: ${date}${items ? `\nDishes: ${items}` : ''}`;
+    const summary = `Hi Yum Yum Wagon! Bulk/Event Inquiry:\nName: ${name}\nPhone: ${phone}\nPeople: ${guests}\nDate/Area: ${date}${items ? `\nDishes: ${items}` : ''}`;
+    const waHref = `https://wa.me/?text=${encodeURIComponent(summary)}`;
     const res = document.getElementById('catering-result');
     res.hidden = false;
-    res.innerHTML = `Ready to send—copy and DM <strong>@yum_yum_wagon__</strong> on Instagram.<br/><button type="button" class="btn btn-sm btn-dark" style="margin-top:0.6rem" id="copy-inq-btn">Copy summary</button>`;
+    res.innerHTML = `Inquiry ready—send on WhatsApp or DM <strong>@yum_yum_wagon__</strong>.<br/><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.6rem"><button type="button" class="btn btn-sm btn-outline" id="copy-inq-btn">Copy summary</button><a class="btn btn-sm btn-whatsapp" target="_blank" rel="noopener noreferrer" href="${waHref}">Send on WhatsApp</a></div>`;
     document.getElementById('copy-inq-btn')?.addEventListener('click', () => copyText(summary, 'Summary copied'));
   });
 
