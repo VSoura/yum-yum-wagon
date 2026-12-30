@@ -1,7 +1,6 @@
-/* Yum Yum Wagon Food Truck — Menu Data, Bestsellers Default & WhatsApp Order Bar */
+/* Yum Yum Wagon — Tibetan-First Printed Menu, Live Status, Motion & WhatsApp Pickup Order */
 
 const CATEGORIES = [
-  { id: 'bestsellers', label: 'Bestsellers' },
   { id: 'tibetan', label: 'Tibetan' },
   { id: 'waffle', label: 'Waffles' },
   { id: 'pizza', label: 'Pizza' },
@@ -16,7 +15,6 @@ const CATEGORIES = [
 ];
 
 const CATEGORY_NOTES = {
-  bestsellers: 'Most ordered at Street No. 106',
   tibetan: 'Steamed, crisp fried & cheesy bowls',
   waffle: 'Baked golden to order',
   pizza: 'Small (4 pcs) or Large (8 pcs) · Cheese Burst +₹49 / +₹89',
@@ -30,26 +28,15 @@ const CATEGORY_NOTES = {
   drinks: 'Chilled mocktails',
 };
 
-const BESTSELLER_IDS = new Set([
-  'kp-special',
-  'wf-nutty',
-  'tc-veg',
-  'tb-cheesy',
-  'pz-marg',
-  'ps-cm',
-  'bg-zinger',
-  'fc-pop',
-]);
-
 const MENU_ITEMS = [
-  // Tibetan
+  // Tibetan (5)
   { id: 'tb-steam', cat: 'tibetan', name: 'Steam Wonton', price: 99, diet: 'nonveg', deal99: true },
   { id: 'tb-fry', cat: 'tibetan', name: 'Fry Wonton', price: 99, diet: 'nonveg', deal99: true },
   { id: 'tb-spicy', cat: 'tibetan', name: 'Spicy Fry / Steam Wonton', price: 109, diet: 'nonveg', note: 'Chili-garlic glaze' },
   { id: 'tb-cheesy', cat: 'tibetan', name: 'Cheesy Fry Wonton', price: 119, diet: 'nonveg', note: 'Topped with melted cheese' },
   { id: 'tb-thukpa', cat: 'tibetan', name: 'Thukpa', price: 139, diet: 'nonveg', note: 'Hot noodle soup' },
 
-  // Waffle
+  // Waffle (9)
   { id: 'wf-dark', cat: 'waffle', name: 'Dark Chocolate Waffle', price: 99, diet: 'veg', deal99: true },
   { id: 'wf-milk', cat: 'waffle', name: 'Milk Chocolate Waffle', price: 99, diet: 'veg', deal99: true },
   { id: 'wf-honey', cat: 'waffle', name: 'Honey Butter Waffle', price: 99, diet: 'veg', deal99: true },
@@ -60,7 +47,7 @@ const MENU_ITEMS = [
   { id: 'wf-blue', cat: 'waffle', name: 'Blueberry Waffle', price: 159, diet: 'veg' },
   { id: 'wf-loaded', cat: 'waffle', name: 'Loaded Nutty Nutella Waffle', price: 179, diet: 'veg', note: 'Double Nutella & extra nuts' },
 
-  // Pizza
+  // Pizza (7)
   { id: 'pz-marg', cat: 'pizza', name: 'Margherita Pizza', price: 99, largePrice: 189, diet: 'veg', deal99: true },
   { id: 'pz-corn', cat: 'pizza', name: 'Cheese Corn Pizza', price: 139, largePrice: 229, diet: 'veg' },
   { id: 'pz-paneer', cat: 'pizza', name: 'Peppy Paneer Pizza', price: 159, largePrice: 249, diet: 'veg' },
@@ -69,13 +56,13 @@ const MENU_ITEMS = [
   { id: 'pz-bbq', cat: 'pizza', name: 'Barbeque Chicken Pizza', price: 179, largePrice: 269, diet: 'nonveg' },
   { id: 'pz-special', cat: 'pizza', name: 'Yum Yum Special Pizza', price: 189, largePrice: 299, diet: 'nonveg', note: 'House loaded signature' },
 
-  // Kulhad Pizza
+  // Kulhad Pizza (4)
   { id: 'kp-veg', cat: 'kulhad', name: 'Veg Lover Kulhad', price: 99, diet: 'veg', deal99: true },
   { id: 'kp-paneer', cat: 'kulhad', name: 'Peppy Paneer Kulhad', price: 119, diet: 'veg' },
   { id: 'kp-peri', cat: 'kulhad', name: 'Peri Peri Chicken Kulhad', price: 139, diet: 'nonveg' },
   { id: 'kp-special', cat: 'kulhad', name: 'Yum Yum Special Kulhad', price: 159, diet: 'nonveg' },
 
-  // Pasta
+  // Pasta (6)
   { id: 'ps-vw', cat: 'pasta', name: 'Veg Creamy White Sauce Pasta', price: 99, diet: 'veg', deal99: true },
   { id: 'ps-vr', cat: 'pasta', name: 'Veg Creamy Red Sauce Pasta', price: 99, diet: 'veg', deal99: true },
   { id: 'ps-vm', cat: 'pasta', name: 'Veg Creamy Mixed Sauce Pasta', price: 109, diet: 'veg' },
@@ -83,14 +70,14 @@ const MENU_ITEMS = [
   { id: 'ps-cr', cat: 'pasta', name: 'Chicken Cheese Red Sauce Pasta', price: 119, diet: 'nonveg' },
   { id: 'ps-cm', cat: 'pasta', name: 'Chicken Cheese Mixed Sauce Pasta', price: 129, diet: 'nonveg' },
 
-  // Tacos
+  // Tacos (5)
   { id: 'tc-veg', cat: 'tacos', name: 'Supreme Veg Tacos', price: 99, diet: 'veg', deal99: true },
   { id: 'tc-paneer', cat: 'tacos', name: 'Fiery Paneer Tacos', price: 119, diet: 'veg' },
   { id: 'tc-chk', cat: 'tacos', name: 'Chicken Supreme Tacos', price: 129, diet: 'nonveg' },
   { id: 'tc-fchk', cat: 'tacos', name: 'Fiery Chicken Tacos', price: 139, diet: 'nonveg' },
   { id: 'tc-special', cat: 'tacos', name: 'Yum Yum Special Tacos', price: 149, diet: 'nonveg' },
 
-  // Chinese Starter
+  // Chinese Starter (9)
   { id: 'ch-corn', cat: 'chinese', name: 'American Corn', price: 99, diet: 'veg', deal99: true },
   { id: 'ch-baby', cat: 'chinese', name: 'Crispy Chilli Baby Corn', price: 109, diet: 'veg' },
   { id: 'ch-mush', cat: 'chinese', name: 'Chilli Mushroom', price: 129, diet: 'veg' },
@@ -101,19 +88,19 @@ const MENU_ITEMS = [
   { id: 'ch-dragon', cat: 'chinese', name: 'Dragon Chicken', price: 189, diet: 'nonveg' },
   { id: 'ch-thread', cat: 'chinese', name: 'Thread Chicken with Chips', price: 219, diet: 'nonveg' },
 
-  // Burgers
+  // Burgers (4)
   { id: 'bg-patty', cat: 'burger', name: 'Chicken Patty Burger', price: 99, diet: 'nonveg', deal99: true },
   { id: 'bg-grill', cat: 'burger', name: 'Chicken Grilled Burger', price: 119, diet: 'nonveg' },
   { id: 'bg-zinger', cat: 'burger', name: 'Chicken Zinger Burger', price: 129, diet: 'nonveg' },
   { id: 'bg-tossed', cat: 'burger', name: 'Spicy Tossed Burger', price: 129, diet: 'nonveg' },
 
-  // Fries
+  // Fries (4)
   { id: 'fr-plain', cat: 'fries', name: 'Plain Fries', price: 69, diet: 'veg' },
   { id: 'fr-masala', cat: 'fries', name: 'Masala Fries', price: 79, diet: 'veg' },
   { id: 'fr-peri', cat: 'fries', name: 'Peri Peri Fries', price: 79, diet: 'veg' },
   { id: 'fr-cheesy', cat: 'fries', name: 'Cheesy Fries', price: 89, diet: 'veg' },
 
-  // Fried Chicken / Fish
+  // Fried Chicken / Fish (8)
   { id: 'fc-pop', cat: 'fried', name: 'Chicken Popcorn', price: 99, diet: 'nonveg', deal99: true },
   { id: 'fc-strips', cat: 'fried', name: 'Chicken Strips', price: 119, diet: 'nonveg' },
   { id: 'fc-pstrips', cat: 'fried', name: 'Peri Peri Strips', price: 129, diet: 'nonveg' },
@@ -123,7 +110,7 @@ const MENU_ITEMS = [
   { id: 'fc-garlic', cat: 'fried', name: 'Hot Garlic Fish', price: 199, diet: 'nonveg' },
   { id: 'fc-fchips', cat: 'fried', name: 'Fish & Chips', price: 219, diet: 'nonveg' },
 
-  // Beverages
+  // Beverages (3)
   { id: 'dr-mojito', cat: 'drinks', name: 'Virgin Mojito', price: 69, diet: 'veg' },
   { id: 'dr-lime', cat: 'drinks', name: 'Fresh Lime Mocktail', price: 69, diet: 'veg' },
   { id: 'dr-blue', cat: 'drinks', name: 'Blue Lagoon', price: 69, diet: 'veg' },
@@ -131,7 +118,7 @@ const MENU_ITEMS = [
 
 const STORAGE_KEY = 'yyw_tray_v1';
 const state = {
-  cat: 'bestsellers',
+  cat: 'tibetan', // Default to first category tab (matches real truck menu board)
   diet: 'all',
   query: '',
   pizzaSizes: {},
@@ -181,7 +168,22 @@ function trayKey(id, variant) {
   return variant ? `${id}__${variant}` : id;
 }
 
-function addToTray(item, variant = '') {
+function bumpTrayButton() {
+  const btn = document.getElementById('open-tray-btn');
+  if (!btn) return;
+  btn.classList.remove('is-bumping');
+  void btn.offsetWidth;
+  btn.classList.add('is-bumping');
+}
+
+function popElement(el) {
+  if (!el) return;
+  el.classList.remove('is-pop');
+  void el.offsetWidth;
+  el.classList.add('is-pop');
+}
+
+function addToTray(item, variant = '', triggerBtn = null) {
   const isLarge = variant === 'Large (8 pcs)';
   const price = isLarge && item.largePrice ? item.largePrice : item.price;
   const label = variant ? `${item.name} · ${variant}` : item.name;
@@ -192,6 +194,8 @@ function addToTray(item, variant = '') {
     state.tray[key] = { id: item.id, variant, name: label, price, qty: 1 };
   }
   saveTray();
+  popElement(triggerBtn);
+  bumpTrayButton();
   updateTrayUI();
   renderSteals();
   renderMenu();
@@ -203,6 +207,7 @@ function changeQty(key, delta) {
   state.tray[key].qty += delta;
   if (state.tray[key].qty <= 0) delete state.tray[key];
   saveTray();
+  if (delta > 0) bumpTrayButton();
   updateTrayUI();
   renderSteals();
   renderMenu();
@@ -223,7 +228,7 @@ function buildOrderMessage() {
   const { entries, total } = getTrayTotals();
   const note = document.getElementById('order-note')?.value.trim() || '';
   const lines = [
-    'Hi Yum Yum Wagon! Here is my order (St. No. 106, New Town):',
+    'Hi Yum Yum Wagon! Pickup order (Street 106, Action Area I, New Town):',
     ...entries.map(([, e]) => `• ${e.qty}× ${e.name} — ${formatINR(e.price * e.qty)}`),
     `Estimated Total: ${formatINR(total)}`,
   ];
@@ -241,12 +246,16 @@ function showToast(msg) {
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => { el.hidden = true; }, 2000);
+  showToast._t = setTimeout(() => { el.hidden = true; }, 1900);
 }
 
 function updateOpenStatus() {
-  const note = document.getElementById('live-status');
-  const visitPill = document.getElementById('visit-status-pill');
+  const headerWrap = document.getElementById('header-status');
+  const headerText = document.getElementById('live-status');
+  const heroStrip = document.getElementById('hero-hours-strip');
+  const visitWrap = document.getElementById('visit-status-wrap');
+  const visitText = document.getElementById('visit-status-text');
+
   const now = new Date();
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Kolkata',
@@ -266,20 +275,17 @@ function updateOpenStatus() {
   });
 
   const isOpen = day !== 1 && mins >= 17 * 60 + 30;
-  const text = isOpen
+  const shortStatus = isOpen
     ? 'Open now · Till 12 AM'
     : day === 1
       ? 'Closed Mon · Opens Tue 5:30 PM'
       : 'Opens today · 5:30 PM';
 
-  if (note) {
-    note.textContent = text;
-    note.classList.toggle('is-open', isOpen);
-  }
-  if (visitPill) {
-    visitPill.textContent = text;
-    visitPill.classList.toggle('is-open', isOpen);
-  }
+  if (headerWrap) headerWrap.classList.toggle('is-open', isOpen);
+  if (headerText) headerText.textContent = shortStatus;
+  if (heroStrip) heroStrip.classList.toggle('is-open', isOpen);
+  if (visitWrap) visitWrap.classList.toggle('is-open', isOpen);
+  if (visitText) visitText.textContent = shortStatus;
 }
 
 function makeStepper(key, qty, labelName) {
@@ -304,32 +310,42 @@ function makeStepper(key, qty, labelName) {
   return stepper;
 }
 
+function isGlobalFilterActive() {
+  return state.query.trim().length > 0 || state.diet !== 'all';
+}
+
 function renderTabs() {
   const tabsEl = document.getElementById('cat-tabs');
   if (!tabsEl) return;
-  const isSearching = state.query.trim().length > 0;
+  const filtering = isGlobalFilterActive();
   tabsEl.innerHTML = '';
 
   for (const cat of CATEGORIES) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.role = 'tab';
-    const isActive = !isSearching && state.cat === cat.id;
-    btn.className = `cat-tab${isActive ? ' active' : ''}${isSearching ? ' dimmed' : ''}`;
+    const isActive = !filtering && state.cat === cat.id;
+    btn.className = `cat-tab${isActive ? ' active' : ''}${filtering ? ' dimmed' : ''}`;
     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     btn.textContent = cat.label;
     btn.addEventListener('click', () => {
       state.cat = cat.id;
-      if (state.query) {
-        state.query = '';
-        const input = document.getElementById('menu-search');
-        if (input) input.value = '';
-      }
+      state.query = '';
+      state.diet = 'all';
+      const input = document.getElementById('menu-search');
+      if (input) input.value = '';
+      syncDietButtons();
       renderTabs();
       renderMenu();
     });
     tabsEl.appendChild(btn);
   }
+}
+
+function syncDietButtons() {
+  document.querySelectorAll('.diet-btn').forEach((b) => {
+    b.classList.toggle('active', b.dataset.diet === state.diet);
+  });
 }
 
 function renderSteals() {
@@ -347,12 +363,10 @@ function renderSteals() {
 
     const top = document.createElement('div');
     top.innerHTML = `
-      <div class="deal-top">
-        <span class="deal-cat-row">
-          <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
-          <span>${getCatLabel(item.cat)}</span>
-        </span>
-      </div>
+      <span class="deal-cat-row">
+        <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
+        <span>${getCatLabel(item.cat)}</span>
+      </span>
       <h3 class="deal-name">${item.name}</h3>
     `;
 
@@ -370,7 +384,7 @@ function renderSteals() {
       add.type = 'button';
       add.className = 'row-add';
       add.textContent = '+ Add';
-      add.addEventListener('click', () => addToTray(item, variant));
+      add.addEventListener('click', (e) => addToTray(item, variant, e.currentTarget));
       bottom.appendChild(add);
     }
 
@@ -386,26 +400,30 @@ function renderMenu() {
   if (!listEl) return;
 
   const q = state.query.trim().toLowerCase();
-  const isSearching = q.length > 0;
+  const filtering = isGlobalFilterActive();
 
   let filtered;
-  if (isSearching) {
-    // Search ALWAYS runs across all 64 dishes across every category
+  if (filtering) {
+    // Search or Veg/Non-veg filter scans ALL 64 items only when actively used
     filtered = MENU_ITEMS.filter((item) => {
       if (state.diet !== 'all' && item.diet !== state.diet) return false;
+      if (!q) return true;
       const hay = `${item.name} ${item.note || ''} ${item.cat} ${getCatLabel(item.cat)}`.toLowerCase();
       return hay.includes(q);
     });
-    if (subEl) subEl.textContent = `Showing matches for “${state.query.trim()}” across all 64 dishes.`;
+    if (subEl) {
+      if (q && state.diet !== 'all') {
+        subEl.textContent = `Showing ${state.diet === 'veg' ? 'veg' : 'non-veg'} matches for “${state.query.trim()}” across all 64 dishes.`;
+      } else if (q) {
+        subEl.textContent = `Showing matches for “${state.query.trim()}” across all 64 dishes.`;
+      } else {
+        subEl.textContent = `Showing all ${state.diet === 'veg' ? 'veg' : 'non-veg'} dishes across the menu.`;
+      }
+    }
   } else {
-    // Focused category tab view (defaults to Bestsellers — 8 items)
-    filtered = MENU_ITEMS.filter((item) => {
-      const inCat = state.cat === 'bestsellers' ? BESTSELLER_IDS.has(item.id) : item.cat === state.cat;
-      if (!inCat) return false;
-      if (state.diet !== 'all' && item.diet !== state.diet) return false;
-      return true;
-    });
-    if (subEl) subEl.textContent = 'Pick a category below, or search across all 64 dishes.';
+    // Default single-category printed view (Tibetan — 5 items)
+    filtered = MENU_ITEMS.filter((item) => item.cat === state.cat);
+    if (subEl) subEl.textContent = 'Pick a category, or search / filter diet across all 64 dishes.';
   }
 
   if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
@@ -414,22 +432,18 @@ function renderMenu() {
   if (filtered.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.innerHTML = isSearching
-      ? `No dishes match “${escapeHtml(state.query)}”.`
-      : `No ${state.diet === 'veg' ? 'veg' : 'non-veg'} dishes in ${getCatLabel(state.cat)}.`;
+    empty.innerHTML = `No dishes match your current filter.`;
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'btn btn-outline btn-sm';
-    resetBtn.textContent = isSearching ? 'Clear search' : 'Show all in category';
+    resetBtn.textContent = 'Back to Tibetan menu';
     resetBtn.addEventListener('click', () => {
-      if (isSearching) {
-        state.query = '';
-        const input = document.getElementById('menu-search');
-        if (input) input.value = '';
-      } else {
-        state.diet = 'all';
-        document.querySelectorAll('.diet-btn').forEach((b) => b.classList.toggle('active', b.dataset.diet === 'all'));
-      }
+      state.query = '';
+      state.diet = 'all';
+      state.cat = 'tibetan';
+      const input = document.getElementById('menu-search');
+      if (input) input.value = '';
+      syncDietButtons();
       renderTabs();
       renderMenu();
     });
@@ -438,18 +452,17 @@ function renderMenu() {
     return;
   }
 
-  const groupTitle = isSearching ? 'Search results' : getCatLabel(state.cat);
-  const groupNote = isSearching
-    ? `${filtered.length} matching ${filtered.length === 1 ? 'dish' : 'dishes'}`
+  const groupTitle = filtering
+    ? (q ? 'Search results' : (state.diet === 'veg' ? 'All Veg dishes' : 'All Non-veg dishes'))
+    : getCatLabel(state.cat);
+  const groupNote = filtering
+    ? `${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}`
     : (CATEGORY_NOTES[state.cat] || '');
 
-  const group = document.createElement('div');
-  group.innerHTML = `
-    <div class="menu-group-head">
-      <h3>${groupTitle}</h3>
-      <span>${groupNote}</span>
-    </div>
-  `;
+  const head = document.createElement('div');
+  head.className = 'menu-group-head';
+  head.innerHTML = `<h3>${escapeHtml(groupTitle)}</h3><span>${escapeHtml(groupNote)}</span>`;
+  listEl.appendChild(head);
 
   const rows = document.createElement('div');
   rows.className = 'menu-rows';
@@ -461,21 +474,23 @@ function renderMenu() {
     const displayPrice = isPizza && sz === 'L' ? item.largePrice : item.price;
     const key = trayKey(item.id, variant);
     const qty = state.tray[key]?.qty || 0;
-    const showCatTag = isSearching || state.cat === 'bestsellers';
 
     const row = document.createElement('div');
     row.className = 'menu-row';
 
     const main = document.createElement('div');
     main.className = 'menu-row-main';
+
+    const metaParts = [];
+    if (filtering) metaParts.push(`<span class="menu-row-cat">${escapeHtml(getCatLabel(item.cat))}</span>`);
+    if (item.note) metaParts.push(escapeHtml(item.note));
+
     main.innerHTML = `
       <p class="menu-row-title">
         <span class="diet-mark ${item.diet}" aria-label="${item.diet === 'veg' ? 'Vegetarian' : 'Non-vegetarian'}"></span>
-        <span>${item.name}</span>
-        ${item.deal99 ? '<span class="tag-99">₹99</span>' : ''}
-        ${showCatTag ? `<span class="tag-cat">${getCatLabel(item.cat)}</span>` : ''}
+        <span>${escapeHtml(item.name)}</span>
       </p>
-      ${item.note ? `<p class="menu-row-note">${item.note}</p>` : ''}
+      ${metaParts.length ? `<p class="menu-row-meta">${metaParts.join(' · ')}</p>` : ''}
     `;
 
     if (isPizza) {
@@ -508,8 +523,8 @@ function renderMenu() {
       const add = document.createElement('button');
       add.type = 'button';
       add.className = 'row-add';
-      add.textContent = 'Add';
-      add.addEventListener('click', () => addToTray(item, variant));
+      add.textContent = '+ Add';
+      add.addEventListener('click', (e) => addToTray(item, variant, e.currentTarget));
       end.appendChild(add);
     }
 
@@ -517,8 +532,7 @@ function renderMenu() {
     rows.appendChild(row);
   }
 
-  group.appendChild(rows);
-  listEl.appendChild(group);
+  listEl.appendChild(rows);
 }
 
 function updateTrayUI() {
@@ -527,7 +541,12 @@ function updateTrayUI() {
 
   const bar = document.getElementById('floating-tray-bar');
   const hasItems = count > 0;
-  bar.hidden = !hasItems;
+  if (bar) {
+    bar.classList.toggle('is-visible', hasItems);
+    bar.setAttribute('aria-hidden', hasItems ? 'false' : 'true');
+    if (hasItems) bar.removeAttribute('inert');
+    else bar.setAttribute('inert', '');
+  }
   document.body.classList.toggle('has-tray-items', hasItems);
   document.getElementById('floating-summary').textContent = `${count} ${count === 1 ? 'item' : 'items'} • ${formatINR(total)}`;
   document.getElementById('tray-subtotal').textContent = formatINR(total);
@@ -546,7 +565,7 @@ function updateTrayUI() {
   if (!hasItems) {
     noteWrap.hidden = true;
     footer.hidden = true;
-    itemsWrap.innerHTML = `<div class="tray-empty">No items added yet. Tap <strong>Add</strong> next to any dish on the menu.</div>`;
+    itemsWrap.innerHTML = `<div class="tray-empty">No items added yet. Tap <strong>+ Add</strong> next to any dish on the menu.</div>`;
     return;
   }
 
@@ -567,6 +586,77 @@ function updateTrayUI() {
   }
 }
 
+function initPopularCarouselDots() {
+  const track = document.getElementById('popular-track');
+  const dotsWrap = document.getElementById('popular-dots');
+  if (!track || !dotsWrap) return;
+
+  const slides = Array.from(track.children);
+  const dots = slides.map((slide, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'carousel-dot';
+    btn.setAttribute('aria-label', `Show ${slide.dataset.markerLabel || `dish ${idx + 1}`}`);
+    btn.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      const targetLeft = slide.offsetLeft - track.offsetLeft;
+      track.scrollTo({ left: targetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === idx ? 'true' : 'false'));
+    });
+    dotsWrap.appendChild(btn);
+    return btn;
+  });
+
+  let rafId = 0;
+  track.addEventListener('scroll', () => {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      const trackLeft = track.scrollLeft;
+      let nearestIdx = 0;
+      let minDist = Infinity;
+      slides.forEach((slide, idx) => {
+        const dist = Math.abs((slide.offsetLeft - track.offsetLeft) - trackLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          nearestIdx = idx;
+        }
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === nearestIdx ? 'true' : 'false'));
+    });
+  }, { passive: true });
+}
+
+function initCardTilt() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    let rafId = 0;
+    card.addEventListener('pointermove', (e) => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--rx', `${(-py * 5).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${(px * 5.5).toFixed(2)}deg`);
+        card.style.setProperty('--ty', '-3px');
+      });
+    });
+    card.addEventListener('pointerleave', () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      card.style.setProperty('--ty', '0px');
+    });
+  });
+}
+
 async function copyText(text, msg) {
   try {
     await navigator.clipboard.writeText(text);
@@ -585,6 +675,7 @@ async function copyText(text, msg) {
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('footer-year').textContent = String(new Date().getFullYear());
 
+  // Mobile nav toggle
   const menuToggle = document.getElementById('menu-toggle');
   const siteMenu = document.getElementById('site-menu');
   menuToggle?.addEventListener('click', () => {
@@ -598,6 +689,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Marquee Pause/Play control (WCAG 2.2.2)
+  const tickerTrack = document.getElementById('ticker-track');
+  const tickerToggle = document.getElementById('ticker-toggle');
+  tickerToggle?.addEventListener('click', () => {
+    const paused = tickerTrack.classList.toggle('is-paused');
+    tickerToggle.classList.toggle('is-paused', paused);
+    tickerToggle.setAttribute('aria-label', paused ? 'Play marquee' : 'Pause marquee');
+  });
+
   // ₹99 strip arrow controls on desktop
   const dealsStrip = document.getElementById('steals-grid');
   document.getElementById('deals-prev')?.addEventListener('click', () => {
@@ -607,30 +707,47 @@ document.addEventListener('DOMContentLoaded', () => {
     dealsStrip?.scrollBy({ left: 260, behavior: 'smooth' });
   });
 
+  // Signature card quick add
   document.querySelectorAll('[data-quick-add]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const item = getItemById(btn.dataset.quickAdd);
-      if (item) addToTray(item, item.largePrice ? 'Small (4 pcs)' : '');
+      if (item) addToTray(item, item.largePrice ? 'Small (4 pcs)' : '', e.currentTarget);
     });
   });
 
+  // Signature card jump to category
   document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.cat = btn.dataset.jumpCat;
       state.query = '';
-      document.getElementById('menu-search').value = '';
+      state.diet = 'all';
+      const input = document.getElementById('menu-search');
+      if (input) input.value = '';
+      syncDietButtons();
       renderTabs();
       renderMenu();
       document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
     });
   });
 
+  // Live search across all 64 dishes
   document.getElementById('menu-search')?.addEventListener('input', (e) => {
     state.query = e.target.value;
     renderTabs();
     renderMenu();
   });
 
+  // Veg / Non-veg filter across all 64 dishes when active
+  document.querySelectorAll('.diet-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.diet = btn.dataset.diet;
+      syncDietButtons();
+      renderTabs();
+      renderMenu();
+    });
+  });
+
+  // Order note updates WhatsApp URLs live
   document.getElementById('order-note')?.addEventListener('input', () => {
     const waUrl = buildWhatsAppUrl();
     const floatingWa = document.getElementById('floating-wa-btn');
@@ -639,19 +756,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (modalWa) modalWa.href = waUrl;
   });
 
-  document.querySelectorAll('.diet-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.diet = btn.dataset.diet;
-      document.querySelectorAll('.diet-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      renderMenu();
-    });
-  });
-
+  // Copy address
   document.getElementById('copy-address-btn')?.addEventListener('click', () => {
     const addr = document.getElementById('truck-address').textContent.trim().replace(/\s+/g, ' ');
     copyText(addr, 'Address copied');
   });
 
+  // Dialogs
   const trayDialog = document.getElementById('tray-dialog');
   const cateringDialog = document.getElementById('catering-dialog');
   document.getElementById('open-tray-btn')?.addEventListener('click', () => trayDialog?.showModal());
@@ -699,4 +810,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderSteals();
   renderMenu();
   updateTrayUI();
+  initPopularCarouselDots();
+  initCardTilt();
 });
