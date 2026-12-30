@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Yum Yum Wagon — Tacos, Kulhad Pizza &amp; Waffles @99 | New Town, Kolkata</title>
   <meta name="description" content="Yum Yum Wagon Food Truck at Street 106, Action Area I, New Town, Kolkata 700163 (near Axis Mall &amp; Clock Tower). Tacos, kulhad pizza, Belgian waffles, Tibetan wontons &amp; more starting at ₹99. Open Tue–Sun, 5:30 PM – 12:00 AM." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%231A1714'/%3E%3Cpath d='M0 0h8v10H0zM16 0h8v10h-8zM32 0h8v10h-8z' fill='%23FAF7F0'/%3E%3Crect x='10' y='18' width='20' height='12' rx='2' stroke='%23FAF7F0' stroke-width='2' fill='none'/%3E%3Ccircle cx='14.5' cy='26.5' r='1.6' fill='%23E6A100'/%3E%3Ccircle cx='25.5' cy='26.5' r='1.6' fill='%23E6A100'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/yyw-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Signature scalloped black-and-cream awning inspired by the real truck canopy -->
@@ -18,18 +19,13 @@
   <header class="site-header" id="top">
     <div class="header-inner container">
       <a class="brand" href="#top" aria-label="Yum Yum Wagon Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
-            <rect width="40" height="40" rx="8" fill="#1A1714" />
-            <path d="M9 17h22v10a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V17Z" stroke="#FAF7F0" stroke-width="1.8" />
-            <path d="M7.5 14h25l-1.5 3h-22l-1.5-3Z" fill="#FAF7F0" />
-            <path d="M12.5 14h5v3h-5zM22.5 14h5v3h-5z" fill="#1A1714" />
-            <rect x="13" y="20" width="14" height="4.2" rx="0.8" stroke="#FAF7F0" stroke-width="1.3" />
-            <circle cx="14.5" cy="26.5" r="1.2" fill="#E6A100" />
-            <circle cx="25.5" cy="26.5" r="1.2" fill="#E6A100" />
-            <path d="M13 29.2v2.2M27 29.2v2.2" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </span>
+        <img
+          src="assets/yyw-logo.png"
+          alt="Yum Yum Wagon logo"
+          class="brand-logo"
+          width="38"
+          height="38"
+        />
         <span class="brand-copy">
           <span class="brand-name">Yum Yum Wagon</span>
           <span class="brand-meta">Action Area I, New Town</span>
@@ -49,7 +45,7 @@
         </button>
 
         <ul id="site-menu" class="site-menu">
-          <li><a href="#favorites">Popular</a></li>
+          <li><a href="#favorites">Specials</a></li>
           <li><a href="#deals99">₹99 Bites</a></li>
           <li><a href="#visit">Find Truck</a></li>
           <li><a href="#menu">Menu</a></li>
@@ -76,7 +72,7 @@
   </header>
 
   <main>
-    <!-- Crisp Hand-Crafted Split Hero -->
+    <!-- Hero Section: Real Night Truck Photo = The Star -->
     <section class="hero container" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <h1 id="hero-heading" class="hero-title">
@@ -84,7 +80,7 @@
         </h1>
 
         <p class="hero-lead">
-          Fresh off the night wagon on Street 106—smoky wontons, loaded tacos, clay-cup pizzas, crisp Belgian waffles, and chilled mocktails.
+          Fresh off the night wagon on Street 106—Tibetan wontons, clay-cup pizzas, loaded tacos, Belgian waffles, fried chicken &amp; chilled mocktails.
         </p>
 
         <div class="hero-buttons">
@@ -103,13 +99,13 @@
       <div class="hero-media">
         <figure class="hero-photo">
           <img
-            src="assets/hero-spread.jpg"
-            alt="Evening spread of Yum Yum Wagon street food: crispy loaded tacos, cheesy kulhad pizza, chocolate hazelnut Belgian waffle, spicy wontons, and blue lagoon mocktail"
-            width="1344"
-            height="756"
+            src="assets/wagon-street.jpg"
+            alt="Real night photo of the Yum Yum Wagon food truck on Street 106, Action Area I, New Town with its black-and-cream striped awning, illuminated menu board, and glowing Taco Pizza Waffle @99 sign"
+            width="1280"
+            height="1118"
             fetchpriority="high"
           />
-          <figcaption class="hero-caption">Street 106, Action Area I · Cooked fresh to order every evening.</figcaption>
+          <figcaption class="hero-caption">Real truck at night · Street 106, Action Area I, New Town.</figcaption>
         </figure>
 
         <!-- Spinning ₹99 circular stamp badge (GPU transform only) -->
@@ -178,13 +174,13 @@
       </div>
     </div>
 
-    <!-- Popular Off the Window (Horizontal Swipe Carousel on Mobile, 4-Col Grid on Desktop) -->
+    <!-- Popular Off the Window — Bold Typographic Printed Ticket Cards (Zero AI Food Photos) -->
     <section id="favorites" class="section" aria-labelledby="favorites-heading">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 id="favorites-heading">Popular off the window</h2>
-            <p class="section-sub mobile-hint">Swipe for all 4 signatures →</p>
+            <p class="section-sub mobile-hint">Swipe for all 4 window specials →</p>
           </div>
           <a href="#menu" class="plain-link">Full menu →</a>
         </div>
@@ -192,79 +188,63 @@
         <div
           class="carousel-shell"
           aria-roledescription="carousel"
-          aria-label="Popular signature dishes"
+          aria-label="Window specials"
         >
-          <div class="photo-grid" id="popular-track" role="group" aria-label="Signature dishes">
-            <article class="photo-card tilt-card" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-label="Kulhad Pizza">
-              <div class="photo-frame">
-                <img src="assets/kulhad-pizza.jpg" alt="Kulhad pizza baked in a terracotta clay cup topped with melted cheese, corn, spiced paneer, and peppers" loading="lazy" width="900" height="675" />
+          <div class="ticket-grid" id="popular-track" role="group" aria-label="Signature dishes">
+            <article class="ticket-card tilt-card" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-label="Kulhad Pizza">
+              <div class="ticket-head">
+                <span class="ticket-cat">4 varieties</span>
+                <span class="ticket-price">from ₹99</span>
               </div>
-              <div class="photo-card-body">
-                <div class="photo-card-row">
-                  <h3>Kulhad Pizza</h3>
-                  <span class="price">from ₹99</span>
-                </div>
-                <p>Clay-cup baked with sweet corn, spiced paneer or chicken, and pulled mozzarella.</p>
-                <div class="photo-card-actions">
-                  <button type="button" class="link-btn" data-jump-cat="kulhad">See all 4</button>
-                  <button type="button" class="btn-add-sm" data-quick-add="kp-special">+ Add · ₹159</button>
-                </div>
+              <h3>Kulhad Pizza</h3>
+              <p>Clay-cup baked with corn, spiced paneer or chicken, and pulled cheese.</p>
+              <div class="ticket-actions">
+                <button type="button" class="link-btn" data-jump-cat="kulhad">View menu</button>
+                <button type="button" class="btn-add-sm" data-quick-add="kp-special">+ Add · ₹159</button>
               </div>
             </article>
 
-            <article class="photo-card tilt-card" role="group" aria-roledescription="slide" aria-label="2 of 4" data-marker-label="Belgian Waffles">
-              <div class="photo-frame">
-                <img src="assets/chocolate-waffle.jpg" alt="Golden Belgian waffle drizzled with melted chocolate and topped with roasted hazelnuts" loading="lazy" width="900" height="675" />
+            <article class="ticket-card tilt-card" role="group" aria-roledescription="slide" aria-label="2 of 4" data-marker-label="Belgian Waffles">
+              <div class="ticket-head">
+                <span class="ticket-cat">9 varieties</span>
+                <span class="ticket-price">from ₹99</span>
               </div>
-              <div class="photo-card-body">
-                <div class="photo-card-row">
-                  <h3>Belgian Waffles</h3>
-                  <span class="price">from ₹99</span>
-                </div>
-                <p>Baked golden to order with dark chocolate, honey butter, Kit Kat, or loaded Nutella.</p>
-                <div class="photo-card-actions">
-                  <button type="button" class="link-btn" data-jump-cat="waffle">See all 9</button>
-                  <button type="button" class="btn-add-sm" data-quick-add="wf-nutty">+ Add · ₹149</button>
-                </div>
+              <h3>Belgian Waffles</h3>
+              <p>Golden crisp waffles with dark chocolate, honey butter, or loaded Nutella.</p>
+              <div class="ticket-actions">
+                <button type="button" class="link-btn" data-jump-cat="waffle">View menu</button>
+                <button type="button" class="btn-add-sm" data-quick-add="wf-nutty">+ Add · ₹149</button>
               </div>
             </article>
 
-            <article class="photo-card tilt-card" role="group" aria-roledescription="slide" aria-label="3 of 4" data-marker-label="Mexican Tacos">
-              <div class="photo-frame">
-                <img src="assets/crispy-tacos.jpg" alt="Three loaded crispy street tacos with grilled spiced chicken, slaw, salsa, and crema" loading="lazy" width="900" height="675" />
+            <article class="ticket-card tilt-card" role="group" aria-roledescription="slide" aria-label="3 of 4" data-marker-label="Mexican Tacos">
+              <div class="ticket-head">
+                <span class="ticket-cat">5 varieties</span>
+                <span class="ticket-price">from ₹99</span>
               </div>
-              <div class="photo-card-body">
-                <div class="photo-card-row">
-                  <h3>Mexican Tacos</h3>
-                  <span class="price">from ₹99</span>
-                </div>
-                <p>Crunchy shells loaded with fiery paneer or grilled chicken, crisp slaw, and salsa.</p>
-                <div class="photo-card-actions">
-                  <button type="button" class="link-btn" data-jump-cat="tacos">See all 5</button>
-                  <button type="button" class="btn-add-sm" data-quick-add="tc-veg">+ Add · ₹99</button>
-                </div>
+              <h3>Mexican Tacos</h3>
+              <p>Crunchy shells packed with fiery paneer or chicken, crisp slaw, and salsa.</p>
+              <div class="ticket-actions">
+                <button type="button" class="link-btn" data-jump-cat="tacos">View menu</button>
+                <button type="button" class="btn-add-sm" data-quick-add="tc-veg">+ Add · ₹99</button>
               </div>
             </article>
 
-            <article class="photo-card tilt-card" role="group" aria-roledescription="slide" aria-label="4 of 4" data-marker-label="Tibetan Wontons">
-              <div class="photo-frame">
-                <img src="assets/spicy-wontons.jpg" alt="Crispy fried and steamed Tibetan wontons tossed in chili garlic sauce with scallions" loading="lazy" width="900" height="675" />
+            <article class="ticket-card tilt-card" role="group" aria-roledescription="slide" aria-label="4 of 4" data-marker-label="Tibetan Wontons">
+              <div class="ticket-head">
+                <span class="ticket-cat">5 varieties</span>
+                <span class="ticket-price">from ₹99</span>
               </div>
-              <div class="photo-card-body">
-                <div class="photo-card-row">
-                  <h3>Tibetan Wontons</h3>
-                  <span class="price">from ₹99</span>
-                </div>
-                <p>Steamed, crispy fried, chili-tossed, or cheesy wontons alongside hot Thukpa soup.</p>
-                <div class="photo-card-actions">
-                  <button type="button" class="link-btn" data-jump-cat="tibetan">See all 5</button>
-                  <button type="button" class="btn-add-sm" data-quick-add="tb-cheesy">+ Add · ₹119</button>
-                </div>
+              <h3>Tibetan Wontons</h3>
+              <p>Steamed, crispy fried, chili-tossed, or cheesy bowls alongside hot Thukpa.</p>
+              <div class="ticket-actions">
+                <button type="button" class="link-btn" data-jump-cat="tibetan">View menu</button>
+                <button type="button" class="btn-add-sm" data-quick-add="tb-cheesy">+ Add · ₹119</button>
               </div>
             </article>
           </div>
 
-          <div class="carousel-dots" id="popular-dots" aria-label="Choose a signature dish"></div>
+          <div class="carousel-dots" id="popular-dots" aria-label="Choose a window special"></div>
         </div>
       </div>
     </section>
@@ -288,23 +268,13 @@
       </div>
     </section>
 
-    <!-- Find the Truck (Promoted ABOVE the full menu, featuring the real night truck photo) -->
+    <!-- Find the Truck on Street 106 (Clean Editorial Address & Hours Card — NO duplicate truck photo) -->
     <section id="visit" class="visit-banner border-top" aria-labelledby="visit-heading">
       <div class="container">
         <div class="visit-card">
           <div class="visit-awning" aria-hidden="true"></div>
-          <div class="visit-grid">
-            <div class="visit-media">
-              <img
-                src="assets/wagon-street.jpg"
-                alt="Yum Yum Wagon food truck parked at night on Street 106, Action Area I, New Town with its black-and-cream striped awning and illuminated menu board"
-                width="1280"
-                height="1118"
-                loading="lazy"
-              />
-            </div>
-
-            <div class="visit-copy">
+          <div class="visit-editorial">
+            <div class="visit-main">
               <div class="visit-status-line" id="visit-status-wrap" aria-live="polite">
                 <span class="status-dot" aria-hidden="true"></span>
                 <span id="visit-status-text">Tue–Sun · 5:30 PM – 12:00 AM</span>
@@ -316,17 +286,34 @@
                 Street Number 106, Sub-Central Business District (Action Area I), New Town, Kolkata 700163 — near Axis Mall &amp; Clock Tower.
               </p>
 
-              <p class="visit-meta-line">
-                <strong>Tue–Sun</strong> 5:30 PM – 12:00 AM &nbsp;·&nbsp; <strong>Closed</strong> Mondays &nbsp;·&nbsp; PhonePe / UPI &amp; Cash
-              </p>
-
               <div class="visit-actions">
                 <a href="https://maps.app.goo.gl/HUsD9aH316iSLDKF7" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open Google Maps</a>
                 <button type="button" class="btn btn-outline" id="copy-address-btn">Copy address</button>
               </div>
+            </div>
+
+            <div class="visit-board">
+              <dl class="visit-ledger">
+                <div>
+                  <dt>Hours (IST)</dt>
+                  <dd>Tue–Sun · 5:30 PM – 12:00 AM</dd>
+                </div>
+                <div>
+                  <dt>Weekly Off</dt>
+                  <dd>Closed Mondays</dd>
+                </div>
+                <div>
+                  <dt>Pay at Window</dt>
+                  <dd>PhonePe / UPI &amp; Cash</dd>
+                </div>
+                <div>
+                  <dt>Instagram</dt>
+                  <dd>@yum_yum_wagon__</dd>
+                </div>
+              </dl>
 
               <details class="hours-details">
-                <summary>Weekly hours &amp; Instagram</summary>
+                <summary>See day-by-day hours</summary>
                 <ul class="hours-table" id="hours-list">
                   <li data-day="1"><span>Monday</span><span>Closed</span></li>
                   <li data-day="2"><span>Tuesday</span><span>5:30 PM – 12:00 AM</span></li>
@@ -336,7 +323,6 @@
                   <li data-day="6"><span>Saturday</span><span>5:30 PM – 12:00 AM</span></li>
                   <li data-day="0"><span>Sunday</span><span>5:30 PM – 12:00 AM</span></li>
                 </ul>
-                <p class="hours-ig">Follow daily updates on Instagram: <strong>@yum_yum_wagon__</strong></p>
               </details>
             </div>
           </div>
@@ -421,12 +407,22 @@
 
   <footer class="site-footer awning-edge-top">
     <div class="container footer-row">
-      <div>
-        <strong class="footer-title">Yum Yum Wagon</strong>
-        <p class="footer-addr">Street 106, Action Area I, New Town, Kolkata 700163 · @yum_yum_wagon__</p>
+      <div class="footer-brand">
+        <img
+          src="assets/yyw-logo.png"
+          alt="Yum Yum Wagon logo"
+          class="footer-logo"
+          width="40"
+          height="40"
+          loading="lazy"
+        />
+        <div>
+          <strong class="footer-title">Yum Yum Wagon</strong>
+          <p class="footer-addr">Street 106, Action Area I, New Town, Kolkata 700163 · @yum_yum_wagon__</p>
+        </div>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="#favorites">Popular</a>
+        <a href="#favorites">Specials</a>
         <a href="#deals99">₹99 Bites</a>
         <a href="#visit">Location</a>
         <a href="#menu">Menu</a>
